@@ -14,12 +14,13 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 */
-import {LitElement, html, property} from '@polymer/lit-element/lit-element.js';
+import {LitElement, html, property, customElement} from '@polymer/lit-element/lit-element.js';
 import {classMap} from 'lit-html/directives/classMap.js';
 import {style} from './mwc-button-css';
 import {ripple} from '@material/mwc-ripple/ripple-directive.js';
 import '@material/mwc-icon/mwc-icon-font.js';
 
+@customElement('mwc-button' as any)
 export class Button extends LitElement {
 
   @property({type: Boolean})
@@ -69,4 +70,8 @@ export class Button extends LitElement {
   }
 }
 
-customElements.define('mwc-button', Button);
+declare global {
+  interface HTMLElementTagNameMap {
+    'mwc-button': Button;
+  }
+}
