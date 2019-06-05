@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
-## Unreleased
+## [0.6.0] - 2019-06-05
 - Upgrade lerna to 3.x
 - Upgrade typescript to 3.4, add config for tsbuildinfo files needed for incremental compilation mode
 - Add README notes that component set is in experimental status.
