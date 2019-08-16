@@ -5,7 +5,7 @@
 
 Textfields let users enter and edit text.
 
-<img src="images/action.png" width="28.5714%">
+![](images/action.png)
 
 [Material Design Guidelines: textfields](https://material.io/design/components/text-fields.html)
 
@@ -27,7 +27,7 @@ npm install @material/mwc-textfield
 
 ### Standard / Filled
 
-<img src="images/standard.png" width="28.5714%">
+![](images/standard.png)
 
 ```html
 <mwc-textfield label="My Textfield"></mwc-textfield>
@@ -39,7 +39,7 @@ npm install @material/mwc-textfield
 
 ### Icon - Leading
 
-<img src="images/icon-leading.png" width="28.5714%">
+![](images/icon-leading.png)
 
 ```html
 <mwc-textfield label="My Textfield" icon="event"></mwc-textfield>
@@ -52,7 +52,7 @@ npm install @material/mwc-textfield
 
 ### Icon - Trailing
 
-<img src="images/icon-trailing.png" width="28.5714%">
+![](images/icon-trailing.png)
 
 ```html
 <mwc-textfield label="My Textfield" iconTrailing="delete"></mwc-textfield>
@@ -65,7 +65,7 @@ npm install @material/mwc-textfield
 
 ### Helper Text
 
-<img src="images/helper.png" width="28.5714%">
+![](images/helper.png)
 
 ```html
 <mwc-textfield label="My Textfield" helper="Helper Text"></mwc-textfield>
@@ -77,7 +77,7 @@ npm install @material/mwc-textfield
 
 ### Primary Color
 
-<img src="images/color-primary.png" width="28.5714%">
+![](images/color-primary.png)
 
 ```html
 <style>
@@ -100,7 +100,7 @@ npm install @material/mwc-textfield
 
 ### Error Color
 
-<img src="images/color-error.png" width="28.5714%">
+![](images/color-error.png)
 
 ```html
 <style>
@@ -126,7 +126,7 @@ npm install @material/mwc-textfield
 ## Variants
 
 ### Textarea
-<img src="images/textarea.png" width="28.5714%">
+![](images/textarea.png)
 
 ```html
 <mwc-textarea label="My Textarea"></mwc-textarea>
@@ -138,8 +138,8 @@ npm install @material/mwc-textfield
 
 ### Outlined
 
-<img src="images/outlined-textfield.png" width="28.5714%">
-<img src="images/outlined-textarea.png" width="28.5714%">
+![](images/outlined-textfield.png)
+![](images/outlined-textarea.png)
 
 ```html
 <mwc-textfield
@@ -161,9 +161,9 @@ npm install @material/mwc-textfield
 
 #### Shaping Outlined
 
-<img src="images/shape-left.png" width="28.5714%">
-<img src="images/shape-right.png" width="28.5714%">
-<img src="images/shape-left-right.png" width="28.5714%">
+![](images/shape-left.png)
+![](images/shape-right.png)
+![](images/shape-left-right.png)
 
 ```html
 <style>
@@ -206,7 +206,7 @@ npm install @material/mwc-textfield
 
 ### Fullwidth
 
-<img src="images/fullwidth.png" width="28.5714%">
+![](images/fullwidth.png)
 
 ```html
 <!-- Note: Fullwidth does not support label; only placeholder -->
