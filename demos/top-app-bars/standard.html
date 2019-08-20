@@ -2,7 +2,7 @@
 <script type="module" src="../../node_modules/@material/mwc-top-app-bar/mwc-top-app-bar.js"></script>
 <script type="module" src="../../node_modules/@material/mwc-icon-button/mwc-icon-button.js"></script>
 <link rel="stylesheet" href="./styling.css">
-<mwc-top-app-bar>
+<mwc-top-app-bar id="bar">
     <mwc-icon-button icon="menu" slot="navigationIcon"></mwc-icon-button>
     <div slot="title" id="title">Standard</div>
     <mwc-icon-button icon="file_download" slot="actionItems"></mwc-icon-button>
@@ -34,7 +34,6 @@
     </div>
   </mwc-top-app-bar>
   <script>
-    const bar = document.querySelector('mwc-top-app-bar');
     const flags = {};
     // from url
     location.search.slice(1).split('&').forEach(function(option) {
