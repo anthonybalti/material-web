@@ -1,64 +1,138 @@
-# mwc-top-app-bar
+# `<mwc-top-app-bar>` [![Published on npm](https://img.shields.io/npm/v/@material/mwc-top-app-bar.svg)](https://www.npmjs.com/package/@material/mwc-top-app-bar)
 
-> :warning: These components are a work in progress. They are pre-release and should be considered experimental, as they may undergo major changes before release. We are experimenting with alternate architectures and approaches with the goal of allowing us to bring the most correct and optimal implementation of Material components to the widest possible audiences. Visible progress may be slow, as this research is across teams and repositories so is not consistently reflected in commits to this codebase. :warning:
+> IMPORTANT: The Material Web Components are a work in progress and subject to
+> major changes until 1.0 release.
 
-A [Material Components](https://material.io/develop/) top app bar implementation using [Web Components](https://www.webcomponents.org/introduction)
+Top App Bars are a container for items such as application title, navigation icon, and action items.
 
-## Getting started
+![](images/standard.gif)
 
- * The easiest way to try out mwc-top-app-bar is to use one of these online tools:
+For a fixed position version of this component, see [`<mwc-top-app-bar-fixed>`](http://github.com/material-components/material-components-web-components/tree/master/packages/top-app-bar-fixed)
 
-    * Runs in all [supported](#supported-browsers) browsers: [StackBlitz](https://stackblitz.com/edit/mwc-icon-example?file=index.js), [Glitch](https://glitch.com/edit/#!/mwc-icon-example?path=index.html)
+For a collapsable version of this component, see [`<mwc-top-app-bar-short>`](http://github.com/material-components/material-components-web-components/tree/master/packages/top-app-bar-short)
 
-    * Runs in browsers with [JavaScript Modules](https://caniuse.com/#search=modules): [JSBin](http://jsbin.com/qibisux/edit?html,output),
-    [CodePen](https://codepen.io/azakus/pen/deZLja).
+[Material Design Guidelines: App Bars: Top](https://material.io/design/components/app-bars-top.html)
 
-* You can also copy [this HTML file](https://gist.githubusercontent.com/azakus/f01e9fc2ed04e781ad5a52ded7b296e7/raw/266f2f4f91cbfe89b2acc6ec63957b1a3cfe9b39/index.html) into a local file and run it in any browser that supports [JavaScript Modules]((https://caniuse.com/#search=modules)).
+## Installation
 
-* When you're ready to use mwc-top-app-bar in a project, install it via [npm](https://www.npmjs.com/). To run the project in the browser, a module-compatible toolctain is required. We recommend installing the [Polymer CLI](https://github.com/Polymer/polymer-cli) and using its development server as follows.
+```sh
+npm install @material/mwc-top-app-bar
+```
 
-  1. Ensure the webcomponents polyfills are included in your HTML page
+> NOTE: The Material Web Components are distributed as ES2017 JavaScript
+> Modules, and use the Custom Elements API. They are compatible with all modern
+> browsers including Chrome, Firefox, Safari, Edge, and IE11, but an additional
+> tooling step is required to resolve *bare module specifiers*, as well as
+> transpilation and polyfills for Edge and IE11. See
+> [here](https://github.com/material-components/material-components-web-components#quick-start)
+> for detailed instructions.
 
-      - Install webcomponents polyfills
+## Example Usage
 
-          ```npm i @webcomponents/webcomponentsjs```
+### Standard
 
-      - Add webcomponents polyfills to your HTML page
+<img src="images/standard.png" height="56px">
 
-          ```<script src="@webcomponents/webcomponentsjs/webcomponents-loader.js"></script>```
+```html
+<mwc-top-app-bar>
+    <mwc-icon-button icon="menu" slot="navigationIcon"></mwc-icon-button>
+    <div slot="title">Title</div>
+    <mwc-icon-button icon="file_download" slot="actionItems"></mwc-icon-button>
+    <mwc-icon-button icon="print" slot="actionItems"></mwc-icon-button>
+    <mwc-icon-button icon="favorite" slot="actionItems"></mwc-icon-button>
+    <div><!-- content --></div>
+</mwc-top-app-bar>
+```
 
-  1. Add mwc-top-app-bar to your project:
+### Dense
 
-      ```npm i @material/mwc-top-app-bar```
+<img src="images/dense.png" height="48px">
 
-  1. Import the mwc-top-app-bar definition into your HTML page:
+```html
+<mwc-top-app-bar dense>
+    <mwc-icon-button icon="menu" slot="navigationIcon"></mwc-icon-button>
+    <div slot="title">Title</div>
+    <mwc-icon-button icon="file_download" slot="actionItems"></mwc-icon-button>
+    <mwc-icon-button icon="print" slot="actionItems"></mwc-icon-button>
+    <mwc-icon-button icon="favorite" slot="actionItems"></mwc-icon-button>
+    <div><!-- content --></div>
+</mwc-top-app-bar>
+```
 
-      ```<script type="module" src="@material/mwc-top-app-bar/index.js"></script>```
+### Prominent
 
-      Or into your module script:
+<img src="images/prominent.png" height="128px">
 
-      ```import {Switch} from "@material/mwc-top-app-bar"```
+```html
+<mwc-top-app-bar prominent>
+    <mwc-icon-button icon="menu" slot="navigationIcon"></mwc-icon-button>
+    <div slot="title">Title</div>
+    <mwc-icon-button icon="file_download" slot="actionItems"></mwc-icon-button>
+    <mwc-icon-button icon="print" slot="actionItems"></mwc-icon-button>
+    <mwc-icon-button icon="favorite" slot="actionItems"></mwc-icon-button>
+    <div><!-- content --></div>
+</mwc-top-app-bar>
+```
 
-  1. Create an instance of mwc-top-app-bar in your HTML page, or via any framework that [supports rendering Custom Elements](https://custom-elements-everywhere.com/):
+### Prominent and Dense
 
-      ```<mwc-top-app-bar>sentiment_very_satisfied</mwc-top-app-bar>```
+<img src="images/prominent_and_dense.png" height="96px">
 
-  1. Install the Polymer CLI:
+```html
+<mwc-top-app-bar prominent dense>
+    <mwc-icon-button icon="menu" slot="navigationIcon"></mwc-icon-button>
+    <div slot="title">Title</div>
+    <mwc-icon-button icon="file_download" slot="actionItems"></mwc-icon-button>
+    <mwc-icon-button icon="print" slot="actionItems"></mwc-icon-button>
+    <mwc-icon-button icon="favorite" slot="actionItems"></mwc-icon-button>
+    <div><!-- content --></div>
+</mwc-top-app-bar>
+```
 
-      ```npm i -g polymer-cli```
+### Customize Colors
 
-  1. Run the development server and open a browser pointing to its URL:
+<img src="images/custom_colors.png" height="56px">
 
-      ```polymer serve```
+```css
+mwc-top-app-bar {
+  --mdc-theme-primary: orange;
+  --mdc-theme-on-primary: black;
+}
+```
 
-  > mwc-top-app-bar is published on [npm](https://www.npmjs.com/package/@material/mwc-top-app-bar) using JavaScript Modules.
-  This means it can take advantage of the standard native JavaScript module loader available in all current major browsers.
-  >
-  > However, since mwc-top-app-bar uses npm convention to reference dependencies by name, a light transform to rewrite specifiers to URLs is required to get it to run in the browser. The polymer-cli's development server `polymer serve` automatically handles this transform.
+## API
 
-  Tools like [WebPack](https://webpack.js.org/) and [Rollup](https://rollupjs.org/) can also be used to serve and/or bundle mwc-top-app-bar.
+### Slots
+| Name | Description
+| ---- | -----------
+| `actionItems` | A number of `<mwc-icon-button>` elements to use for action icons on the right side.
+| `navigationIcon` | One `<mwc-icon-button>` element to use for the left icon.
+| `title` | A `<div>` or `<span>` that will be used as the title text.
+| _default_ | Scrollable content to display under the bar. This may be the entire application.
 
-## Supported Browsers
+### Properties/Attributes
+| Name | Type | Default | Description
+| ---- | ---- | ------- | -----------
+| `dense` | `boolean` | `false` | Makes the bar a little smaller for higher density applications.
+| `prominent` | `boolean` | `false` | Makes the bar much taller, can be combined with `dense`.
+| `scrollTarget` | `HTMLElement` \| `Window` | `window` | Element used to listen for `scroll` events.
 
-The last 2 versions of all modern browsers are supported, including
-Chrome, Safari, Opera, Firefox, Edge. In addition, Internet Explorer 11 is also supported.
+### Methods
+*None*
+
+### Events
+
+| Name | Detail | Description
+| ---- | ------ | -----------
+| `MDCTopAppBar:nav` | `{}` | Fired when the `navigationIcon` is clicked.
+
+### CSS Custom Properties
+
+| Name | Default | Description
+| ---- | ------- | -----------
+| `--mdc-theme-primary` | ![](images/color_6200ee.png) `#6200ee` | Background color of the bar
+| `--mdc-theme-on-primary` | ![](images/color_ffffff.png) `#ffffff` | Text color of the title, and icon colors
+
+## Additional references
+
+- [MDC Web: Top App Bar](https://material.io/develop/web/components/top-app-bar/)
