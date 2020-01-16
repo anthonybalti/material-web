@@ -16,23 +16,24 @@
  */
 
 import {observer} from '@material/mwc-base/observer';
-import {findAssignedElement} from '@material/mwc-base/utils';
 import {html, LitElement, property, query} from 'lit-element';
 
-interface HasChecked extends Element {
-  checked: boolean;
+export interface RequestSelectedDetail {
+  selected: boolean;
+  hasCheckboxOrRadio: boolean;
 }
+
+/**
+ * @emits request-selected
+ */
 export class ListItemBase extends LitElement {
   @query('slot') protected slotElement!: HTMLSlotElement|null;
 
   @property({type: String}) value = '';
-  @property({type: String}) controlSelector = '.control';
-  @property({type: Boolean}) hasCheckbox = false;
-  @property({type: Boolean}) hasRadio = false;
-  @property({type: Boolean, reflect: true, attribute: 'disabled'})
-  disabled = false;
+  @property({type: Number, reflect: true}) tabindex = -1;
+  @property({type: Boolean, reflect: true}) disabled = false;
 
-  @property({type: Boolean, reflect: true, attribute: 'selected'})
+  @property({type: Boolean, reflect: true})
   @observer(function(this: ListItemBase, value: boolean) {
     if (value) {
       this.setAttribute('aria-selected', 'true');
@@ -41,6 +42,8 @@ export class ListItemBase extends LitElement {
     }
   })
   selected = false;
+
+  protected boundOnClick = this.onClick.bind(this);
 
   get text() {
     const textContent = this.textContent;
@@ -52,52 +55,31 @@ export class ListItemBase extends LitElement {
     return html`<slot></slot>`;
   }
 
-  protected getControl(): HasChecked|null {
-    const slot = this.slotElement;
+  protected onClick() {
+    const customEv =
+        new CustomEvent<RequestSelectedDetail>('request-selected', {
+          bubbles: true,
+          composed: true,
+          detail: {hasCheckboxOrRadio: false, selected: !this.selected}
+        });
 
-    if (!slot) {
-      return null;
-    }
-
-    const control = findAssignedElement(slot, this.controlSelector);
-
-    return control && 'checked' in control ? control : null;
-  }
-
-  setControlTabIndex(tabIndex: string) {
-    const control = this.getControl();
-    if (control) {
-      control.setAttribute('tabindex', tabIndex);
-    }
-  }
-
-  isControlChecked() {
-    const control = this.getControl();
-    return control ? control.checked : false;
-  }
-
-  setControlChecked(isChecked: boolean) {
-    const control = this.getControl();
-
-    if (control) {
-      control.checked = isChecked;
-    }
+    this.dispatchEvent(customEv);
   }
 
   connectedCallback() {
     super.connectedCallback();
 
-    if (!this.hasAttribute('tabindex')) {
-      this.setAttribute('tabindex', '-1');
-    }
-
     this.toggleAttribute('mwc-list-item', true);
+    this.addEventListener('click', this.boundOnClick);
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+
+    this.removeEventListener('click', this.boundOnClick);
   }
 
   firstUpdated() {
-    if (this.getAttribute('tabindex') === '-1') {
-      this.setControlTabIndex('-1');
-    }
     this.dispatchEvent(
         new Event('list-item-rendered', {bubbles: true, composed: true}));
   }
