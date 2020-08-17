@@ -17,7 +17,7 @@ limitations under the License.
 import {customElement} from 'lit-element';
 
 import {ButtonBase} from './mwc-button-base';
-import {style} from './mwc-button-css';
+import {style} from './styles-css';
 
 /** @soyCompatible */
 @customElement('mwc-button')
