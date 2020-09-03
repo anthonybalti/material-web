@@ -15,19 +15,6 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-@use '@material/checkbox';
+@use './checkbox';
 
-@include checkbox.without-ripple();
-
-:host {
-  outline: none;
-  display: inline-block;
-}
-
-.mdc-checkbox {
-  // TODO(b/162887560): Use MDC core style mixins instead.
-  // This style block is required since MWC does not include ripple styles.
-  .mdc-checkbox__background::before {
-    content: none;
-  }
-}
+@include checkbox.core-styles();
