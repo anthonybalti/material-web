@@ -1,13 +1,10 @@
 //
-// Copyright 2021 Google LLC
+// Copyright 2022 Google LLC
 // SPDX-License-Identifier: Apache-2.0
 //
 
-// stylelint-disable selector-class-pattern --
-// Selector '.mdc-*' should only be used in this project.
-
 @mixin static-styles() {
-  .mdc-list {
+  .md3-list {
     @include root;
   }
 }
