@@ -6,16 +6,17 @@
 
 import {html, LitElement, TemplateResult} from 'lit';
 import {property} from 'lit/decorators';
+import {ifDefined} from 'lit/directives/if-defined';
 
 /** @soyCompatible */
 export class ListItemAvatar extends LitElement {
   @property({type: String, reflect: true}) avatar = '';
-  @property({type: String, reflect: true}) altText = '';
+  @property({type: String, reflect: true}) altText?: string;
 
   /** @soyTemplate */
   override render(): TemplateResult {
     return html`
-       <img src="${this.avatar}" alt="${this.altText}"
+       <img src="${this.avatar}" alt="${ifDefined(this.altText)}"
         class="md3-list-item__avatar" />
      `;
   }
