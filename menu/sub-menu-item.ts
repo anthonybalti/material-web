@@ -24,10 +24,11 @@ declare global {
 
 /**
  * @summary Menus display a list of choices on a temporary surface.
+ * @deprecated Use <md-submenu>
  *
  * @description
  * Menu items are the selectable choices within the menu. Menu items must
- * implement the `MenuItem` interface and also have the `md-menu-item`
+ * implement the `Menu` interface and also have the `md-menu`
  * attribute. Additionally menu items are list items so they must also have the
  * `md-list-item` attribute.
  *
@@ -51,11 +52,15 @@ declare global {
  *     menu's contents
  *   -->
  *   <md-menu anchor="anchor" has-overflow ${ref(menuRef)}>
- *     <md-menu-item header="This is a header"></md-menu-item>
- *     <md-sub-menu-item header="this is a submenu item">
- *       <md-menu slot="submenu">
- *         <md-menu-item
- *           header="This is an item inside a submenu"></md-menu-item>
+ *     <md-menu-item headline="This is a headline"></md-menu-item>
+ *     <md-sub-menu>
+ *       <md-menu-item
+ *           slot="item"
+ *           headline="this is a submenu item">
+ *       </md-menu-item>
+ *       <md-menu slot="menu">
+ *         <md-menu-item headline="This is an item inside a submenu">
+ *         </md-menu-item>
  *       </md-menu>
  *     </md-sub-menu>
  *   </md-menu>
